@@ -375,6 +375,11 @@ def build_ass(scenes, sentences, total, size, template, mode, accent, highlight,
                 ev.append(f"Dialogue: 1,{ass_time(ws)},{ass_time(w_end)},{style},,0,0,0,,{{{tag}}}{' '.join(parts)}")
     if handle:
         ev.append(f"Dialogue: 0,{ass_time(0)},{ass_time(total)},Handle,,0,0,0,,{{\\pos({cx},{int(H * (0.86 if vertical else 0.93))})}}{ass_escape(handle)}")
+    if vertical:  # progress bar along the bottom, drawn in the caption layer so it works on every FFmpeg version
+        bar = ass_color(accent)
+        ms = int(total * 1000)
+        ev.append(f"Dialogue: 3,{ass_time(0)},{ass_time(total)},Cap,,0,0,0,,{{\\an7\\pos(0,{H - 12})\\bord0\\shad0\\1c{bar}"
+                  f"\\clip(0,{H - 12},1,{H})\\t(0,{ms},\\clip(0,{H - 12},{W},{H}))\\p1}}m 0 0 l {W} 0 {W} 12 0 12{{\\p0}}")
     return "\n".join(head + ev) + "\n"
 
 
@@ -494,8 +499,7 @@ def cmd_make(args):
             fh.write(build_ass(scenes, sentences, total, size, template, mode, accent, highlight, font, handle))
         bg_in, bg_chain = background(args.background or meta.get("background"), size, total, accent)
         inputs = bg_in + ["-i", voice_wav] + (["-stream_loop", "-1", "-i", music] if music else [])
-        progress = (f",drawbox=x=0:y=ih-12:w='iw*t/{total:.3f}':h=12:color=0x{accent}@0.9:t=fill" if size[1] > size[0] else "")
-        graph = f"{bg_chain};[bg]ass={os.path.basename(ass_path)}{progress}[v];{audio_chain(music)}"
+        graph = f"{bg_chain};[bg]ass=filename={os.path.basename(ass_path)}[v];{audio_chain(music)}"
         run(["ffmpeg", "-y", "-loglevel", "error"] + inputs + [
             "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
@@ -561,12 +565,17 @@ def cmd_edit(args):
         t = b
     if t < duration:
         keep.append((t, duration))
-    sel = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in keep)
     out = os.path.abspath(args.out or os.path.splitext(src)[0] + "-edited.mp4")
     work = tempfile.mkdtemp(prefix="crew-edit-")
-    vf = f"select='{sel}',setpts=N/FRAME_RATE/TB"
+    # cut each kept segment and join them: the standard method, stable across FFmpeg versions
+    parts = []
+    for i, (a, b) in enumerate(keep):
+        parts.append(f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[v{i}];"
+                     f"[0:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS[a{i}];")
+    joined = "".join(parts) + "".join(f"[v{i}][a{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=1:a=1[vj][aj]"
+    vf = "fps=30"
     if args.vertical:
-        vf += ",crop='min(iw,ih*9/16)':ih,scale=1080:1920,setsar=1"
+        vf += ",crop=w='min(iw,ih*9/16)':h=ih,scale=1080:1920,setsar=1"
 
     def removed_before(x):
         return sum(min(b, x) - a for a, b in merged if a < x)
@@ -584,12 +593,16 @@ def cmd_edit(args):
         style = (f"Fontname={default_font()},Fontsize={15 if args.vertical else 20},Bold=1,PrimaryColour=&H00FFFFFF,"
                  f"SecondaryColour={hi},OutlineColour=&H00101010,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,"
                  f"MarginV={70 if args.vertical else 40}")
-        vf += f",subtitles=edited.srt:force_style='{style}'"
+        vf += f",subtitles=filename=edited.srt:force_style='{style}'"
         shutil.copy(os.path.join(work, "edited.srt"), os.path.splitext(out)[0] + ".srt")
-    af = (f"aselect='{sel}',asetpts=N/SR/TB,highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=200:"
-          f"makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.89:level=disabled,aresample=48000")
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", vf, "-af", af, "-c:v", "libx264", "-preset", "medium",
-         "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], cwd=work)
+    af = ("highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=200:"
+          "makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.89:level=disabled,aresample=48000")
+    graph = f"{joined};[vj]{vf}[v];[aj]{af}[a]"
+    with open(os.path.join(work, "graph.txt"), "w", encoding="utf-8") as fh:
+        fh.write(graph)  # long cut lists go through a file, never the command line
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex_script", "graph.txt", "-map", "[v]", "-map", "[a]",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+         "-movflags", "+faststart", out], cwd=work)
     shutil.rmtree(work, ignore_errors=True)
     new = float(probe(out)["format"]["duration"])
     print(f"EDITED  {len(merged)} cuts   {duration:.1f}s -> {new:.1f}s  (saved {duration - new:.1f}s)")
