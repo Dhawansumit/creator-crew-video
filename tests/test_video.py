@@ -67,6 +67,68 @@ class ScriptTests(unittest.TestCase):
 
 @unittest.skipUnless(FFMPEG, "FFmpeg not installed")
 class RenderTests(unittest.TestCase):
+    def _clips(self, tmp):
+        paths = []
+        for i, (size, sound) in enumerate([("1280x720", True), ("1280x720", False), ("1920x1080", True)]):
+            p = os.path.join(tmp, f"{i + 1:02d}.mp4")
+            cmd = [render.FFMPEG, "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=0x336699:s={size}:d=2:r=30"]
+            if sound:
+                cmd += ["-f", "lavfi", "-i", "sine=f=300:d=2", "-shortest"]
+            subprocess.run(cmd + ["-pix_fmt", "yuv420p", p], check=True)
+            paths.append(p)
+        return paths
+
+    def test_join_clips_with_voice_file_and_captions(self):
+        tmp = tempfile.mkdtemp()
+        clips = self._clips(tmp)
+        vo = os.path.join(tmp, "vo.wav")
+        subprocess.run([render.FFMPEG, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=200:d=7", vo], check=True)
+        script = os.path.join(tmp, "s.txt")
+        with open(script, "w", encoding="utf-8") as fh:
+            fh.write("First line here.\nSecond line here.\n")
+        out = os.path.join(tmp, "out.mp4")
+        code, text = run("join", tmp, "--voice-file", vo, "--script", script, "--keep-audio", "--size", "short,wide",
+                         "--out", out)
+        self.assertEqual(code, 0, text)
+        short = render.probe(os.path.join(tmp, "out-short.mp4"))
+        vs = next(x for x in short["streams"] if x["codec_type"] == "video")
+        self.assertEqual((vs["width"], vs["height"]), (1080, 1920))
+        self.assertGreater(float(short["format"]["duration"]), 6.5)  # held to fit the 7s voice
+        self.assertTrue(os.path.exists(os.path.join(tmp, "out.srt")))
+
+    def test_join_without_voice(self):
+        tmp = tempfile.mkdtemp()
+        clips = self._clips(tmp)
+        out = os.path.join(tmp, "plain.mp4")
+        code, text = run("join", *clips, "--fade", "0", "--size", "square", "--out", out)
+        self.assertEqual(code, 0, text)
+        self.assertAlmostEqual(float(render.probe(out)["format"]["duration"]), 6.0, delta=0.4)
+
+    def test_format_and_captions(self):
+        tmp = tempfile.mkdtemp()
+        clip = self._clips(tmp)[2]
+        code, text = run("format", clip, "--size", "short,square", "--out", os.path.join(tmp, "f"))
+        self.assertEqual(code, 0, text)
+        self.assertTrue(os.path.exists(os.path.join(tmp, "f-short.mp4")))
+        srt = os.path.join(tmp, "c.srt")
+        with open(srt, "w", encoding="utf-8") as fh:
+            fh.write("1\n00:00:00,100 --> 00:00:01,800\nHello there.\n")
+        code, text = run("captions", os.path.join(tmp, "f-short.mp4"), "--transcript", srt, "--out", os.path.join(tmp, "c.mp4"))
+        self.assertEqual(code, 0, text)
+
+    def test_podcast_clip(self):
+        tmp = tempfile.mkdtemp()
+        audio = os.path.join(tmp, "a.wav")
+        subprocess.run([render.FFMPEG, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=220:d=4", audio], check=True)
+        srt = os.path.join(tmp, "a.srt")
+        with open(srt, "w", encoding="utf-8") as fh:
+            fh.write("1\n00:00:00,200 --> 00:00:02,000\nHello and welcome.\n\n2\n00:00:02,100 --> 00:00:03,800\nThis is the show.\n")
+        board = os.path.join(tmp, "p.txt")
+        with open(board, "w", encoding="utf-8") as fh:
+            fh.write(f"# template: podcast\n# audio: {audio}\n# transcript: {srt}\nEpisode 1\n")
+        code, out = run("make", board, "--out", os.path.join(tmp, "p.mp4"))
+        self.assertEqual(code, 0, out)
+        self.assertIn("captions from transcript", out)
     def test_multi_format_without_voice(self):
         tmp = tempfile.mkdtemp()
         board = os.path.join(tmp, "b.txt")

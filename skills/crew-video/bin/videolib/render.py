@@ -41,6 +41,7 @@ RATE = 48000
 FPS = 30
 
 TEMPLATES = {
+    "podcast":   {"size": 76, "y": 0.76, "captions": "word"},
     #            font size, caption height (share of frame), default caption mode
     "joke":      {"size": 112, "y": 0.50, "captions": "word"},
     "story":     {"size": 92, "y": 0.64, "captions": "phrase"},
@@ -218,6 +219,14 @@ def silence(seconds):
     return array.array("h", bytes(int(RATE * max(0.0, seconds)) * 2))
 
 
+def tick_sound(seconds=0.05):
+    out = array.array("h")
+    for i in range(int(RATE * seconds)):
+        tt = i / RATE
+        out.append(int(5000 * math.exp(-tt * 90) * math.sin(2 * math.pi * 1500 * tt)))
+    return out
+
+
 def pop_sound(seconds=0.16):
     out = array.array("h")
     n = int(RATE * seconds)
@@ -231,19 +240,28 @@ def build_voice_track(scenes, engine, lang, voice_name, speed, wpm, pronounce, w
     """Voice every sentence, place them on one track, and return per-sentence timings."""
     plan = []  # (scene index, caption text, spoken text)
     for si, sc in enumerate(scenes):
-        for sent in voice.split_sentences(sc["text"]) or [sc["text"]]:
+        said = sc.get("say", sc["text"])
+        if not said:
+            plan.append((si, "", ""))  # a silent beat (timers, votes)
+            continue
+        for sent in voice.split_sentences(said) or [said]:
             plan.append((si, sent, voice.spoken(sent, pronounce)))
     wavs = [None] * len(plan)
     used = "none"
-    if engine == "kokoro" and voice.kokoro_ready():
+    spoken_idx = [i for i, p in enumerate(plan) if p[2]]
+    texts = [plan[i][2] for i in spoken_idx]
+    made = []
+    if texts and engine == "kokoro" and voice.kokoro_ready():
         try:
-            wavs = voice.synth_kokoro([p[2] for p in plan], lang, voice_name, speed)
+            made = voice.synth_kokoro(texts, lang, voice_name, speed)
             used = "kokoro"
         except Exception as exc:
             print(f"  note: {exc}")
-    elif engine == "system" and voice.system_engine():
-        wavs = voice.synth_system([p[2] for p in plan], workdir, lang, wpm)
+    elif texts and engine == "system" and voice.system_engine():
+        made = voice.synth_system(texts, workdir, lang, wpm)
         used = "system"
+    for i, w in zip(spoken_idx, made):
+        wavs[i] = w
     buf = silence(0.35)
     sentences = []  # (scene index, text, start, end)
     last_scene = -1
@@ -259,7 +277,15 @@ def build_voice_track(scenes, engine, lang, voice_name, speed, wpm, pronounce, w
             for i in range(min(len(pre), len(pop))):
                 pre[i] = pop[i]
             buf.extend(pre)
-        clip = read_mono(wav) if wav else silence(max(1.0, len(text.split()) / wpm * 60 + 0.25))
+        if not text:  # silent beat, with optional ticks once a second
+            clip = silence(sc.get("hold", 1.0))
+            for k in range(int(sc.get("ticks", 0))):
+                tk = tick_sound()
+                off = int(k * RATE)
+                for j in range(min(len(tk), len(clip) - off)):
+                    clip[off + j] = tk[j]
+        else:
+            clip = read_mono(wav) if wav else silence(max(1.0, len(text.split()) / wpm * 60 + 0.25))
         start = len(buf) / RATE
         buf.extend(clip)
         sentences.append((si, text, start, len(buf) / RATE))
@@ -332,9 +358,12 @@ def word_times(text, start, end):
     return out
 
 
-def build_ass(scenes, sentences, total, size, template, mode, accent, highlight, font, handle):
+def build_ass(scenes, sentences, total, size, template, mode, accent, highlight, font, handle, extra_events=None,
+              caption_y=None):
     W, H = size
-    tpl = TEMPLATES[template]
+    tpl = dict(TEMPLATES[template])
+    if caption_y:
+        tpl["y"] = caption_y
     vertical = H > W
     scale = min(W, H) / 1080 * (0.9 if W > H else 1.0)
     fs = int(tpl["size"] * scale)
@@ -380,7 +409,7 @@ def build_ass(scenes, sentences, total, size, template, mode, accent, highlight,
     # sentence captions
     for idx, (si, text, s, e) in enumerate(sentences):
         sc = scenes[si]
-        if sc["kind"] == "heading" or mode == "none":
+        if sc["kind"] == "heading" or mode == "none" or not text:
             continue
         next_start = sentences[idx + 1][2] if idx + 1 < len(sentences) else total
         hold = min(next_start, e + 0.5)
@@ -412,6 +441,7 @@ def build_ass(scenes, sentences, total, size, template, mode, accent, highlight,
                 ev.append(f"Dialogue: 1,{ass_time(ws)},{ass_time(w_end)},{style},,0,0,0,,{{{tag}}}{' '.join(parts)}")
     if handle:
         ev.append(f"Dialogue: 0,{ass_time(0)},{ass_time(total)},Handle,,0,0,0,,{{\\pos({cx},{int(H * (0.86 if vertical else 0.93))})}}{ass_escape(handle)}")
+    ev.extend(extra_events or [])
     if vertical:  # progress bar along the bottom, drawn in the caption layer so it works on every FFmpeg version
         bar = ass_color(accent)
         ms = int(total * 1000)
@@ -476,6 +506,89 @@ def loudness(path):
     return float(m[-1]) if m else None
 
 
+# ------------------------------------------------------------------ podcast
+
+def to_seconds(v):
+    if not v:
+        return None
+    parts = [float(x) for x in str(v).replace(",", ".").split(":")]
+    return sum(p * 60 ** i for i, p in enumerate(reversed(parts)))
+
+
+def make_podcast(args, meta, title, out, sizes, mode, accent, highlight, font, handle):
+    """Audiogram: the creator's own audio with a moving waveform, cover image, title and captions."""
+    audio = args.audio or meta.get("audio")
+    if not audio or not os.path.isfile(audio):
+        print("The podcast template needs your audio: add `# audio: episode.mp3` (or --audio FILE).")
+        return 1
+    start = to_seconds(args.start or meta.get("start")) or 0.0
+    end = to_seconds(args.end or meta.get("end"))
+    work = tempfile.mkdtemp(prefix="crew-pod-")
+    clip = os.path.join(work, "audio.wav")
+    cut = ["-ss", f"{start:.3f}"] + (["-to", f"{end:.3f}"] if end else [])
+    run([FFMPEG, "-y", "-loglevel", "error"] + cut + ["-i", os.path.abspath(audio), "-ac", "1", "-ar", str(RATE), clip])
+    total = float(probe(clip)["format"]["duration"])
+    sentences, scenes = [], [{"text": title or "", "kind": "line", "emph": False, "number": None, "pause": 0.0}]
+    transcript = args.transcript or meta.get("transcript")
+    if transcript and os.path.isfile(transcript):
+        for s0, e0, txt in cb.load_transcript(transcript):
+            s1, e1 = s0 - start, e0 - start
+            if e1 > 0 and s1 < total:
+                sentences.append((0, txt, max(0.0, s1), min(total, e1)))
+    image = args.image or meta.get("image")
+    image = os.path.abspath(image) if image and os.path.isfile(image) else None
+    base = os.path.splitext(out)[0]
+    results = []
+    for size_name in sizes:
+        W, H = SIZES[size_name]
+        vertical = H > W
+        suffix = "" if len(sizes) == 1 else f"-{size_name}"
+        target = f"{base}{suffix}.mp4"
+        U = min(W, H) / 1080
+        title_ev = []
+        if title:
+            title_ev.append(f"Dialogue: 2,{ass_time(0)},{ass_time(total)},Cap,,0,0,0,,{{\\an5\\pos({W // 2},{int(H * (0.10 if vertical else 0.1))})"
+                            f"\\fs{int(64 * U)}\\fad(200,0)}}{ass_escape(title)}")
+        ass_path = os.path.join(work, f"cap-{size_name}.ass")
+        with open(ass_path, "w", encoding="utf-8") as fh:
+            fh.write(build_ass(scenes, sentences, total, (W, H), "podcast", mode, accent, highlight, font, handle,
+                               extra_events=title_ev, caption_y=0.78 if vertical else 0.84))
+        bg_in, bg_chain = background(args.background or meta.get("background"), (W, H), total, accent)
+        inputs = bg_in + ["-i", clip] + (["-loop", "1", "-t", f"{total:.2f}", "-i", image] if image else [])
+        side = int((520 if vertical else 420) * U)
+        wave_w, wave_h = int(W * (0.84 if vertical else 0.6)), int((220 if vertical else 180) * U)
+        img_y = int(H * (0.20 if vertical else 0.20))
+        wave_y = int(H * (0.52 if vertical else 0.56)) if image else int(H * 0.40)
+        chain = [bg_chain, "[1:a]asplit[w][m]",
+                 # drawn at a third of the size and scaled up, so the lines stay bold after compression
+                 f"[w]showwaves=s={wave_w // 3}x{wave_h // 3}:mode=cline:rate={FPS}:colors=white:draw=full,format=rgba,"
+                 f"scale={wave_w}:{wave_h}:flags=neighbor,colorchannelmixer=aa=0.92[wave]"]
+        cur = "bg"
+        if image:
+            chain.append(f"[2:v]scale={side}:{side}:force_original_aspect_ratio=increase,crop={side}:{side},setsar=1[img]")
+            chain.append(f"[{cur}][img]overlay=x=(W-w)/2:y={img_y}[b1]")
+            cur = "b1"
+        chain.append(f"[{cur}][wave]overlay=x=(W-w)/2:y={wave_y}:shortest=1[b2]")
+        chain.append(f"[b2]ass=filename={os.path.basename(ass_path)}[v]")
+        chain.append("[m]aresample=48000,highpass=f=60,acompressor=threshold=-20dB:ratio=2:attack=10:release=200:makeup=1.5,"
+                     "pan=stereo|c0=c0|c1=c0,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.89:level=disabled,aresample=48000[a]")
+        run([FFMPEG, "-y", "-loglevel", "error"] + inputs + ["-filter_complex", ";".join(chain), "-map", "[v]", "-map", "[a]",
+             "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
+             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", target], cwd=work)
+        thumb = f"{base}{suffix}-thumbnail.jpg"
+        run([FFMPEG, "-y", "-loglevel", "error", "-ss", f"{min(total * 0.4, total - 0.2):.2f}", "-i", target,
+             "-frames:v", "1", "-q:v", "2", thumb])
+        results.append((size_name, target, W, H))
+    with open(base + ".srt", "w", encoding="utf-8") as fh:
+        fh.write(build_srt(scenes, sentences))
+    if not args.keep_temp:
+        shutil.rmtree(work, ignore_errors=True)
+    print(f"VIDEO  podcast clip, {total:.1f}s" + (", captions from transcript" if sentences else ", no transcript (no captions)"))
+    for name, target, W, H in results:
+        print(f"  [  ok] {name:<8} {W}x{H}  -> {target}")
+    return 0
+
+
 # --------------------------------------------------------------------- make
 
 def cmd_make(args):
@@ -492,11 +605,21 @@ def cmd_make(args):
         with open(path, encoding="utf-8-sig") as fh:
             source, label = fh.read(), path
     meta, scenes, pronounce = parse_storyboard(source)
-    if not scenes:
+    if not scenes and (args.template or meta.get("template", "")).lower() != "podcast":
         print("The script has no lines to show.")
         return 1
     template = (args.template or meta.get("template") or "story").lower()
     template = template if template in TEMPLATES else "story"
+    if template == "podcast":
+        sizes_p = [x.strip() for x in (args.size or meta.get("size") or "short").lower().split(",") if x.strip() in SIZES] or ["short"]
+        title = meta.get("title") or next((sc["text"] for sc in scenes), "")
+        return make_podcast(args, meta, title, os.path.abspath(args.out or "podcast.mp4"), sizes_p,
+                            (args.captions or meta.get("captions") or "word").lower(),
+                            hex6(args.color or meta.get("color") or cb.profile_value("brand_color"), "6d4aff"),
+                            hex6(args.highlight or meta.get("highlight") or cb.profile_value("caption_color"), "ffd43b"),
+                            args.font or meta.get("font") or cb.profile_value("brand_font") or default_font(),
+                            args.handle if args.handle is not None else (meta.get("handle") or cb.profile_value("handle_youtube")
+                                                                         or cb.profile_value("handle_instagram") or ""))
     if template == "joke" and not any(s["emph"] for s in scenes) and len(scenes) > 1:
         scenes[-1]["emph"] = True
     sizes = [s.strip() for s in (args.size or meta.get("size") or "short").lower().split(",") if s.strip() in SIZES] or ["short"]
@@ -529,11 +652,13 @@ def cmd_make(args):
     results = []
     for size_name in sizes:
         size = SIZES[size_name]
+        extra, cap_y = [], None
         suffix = "" if len(sizes) == 1 else f"-{size_name}"
         target = f"{base}{suffix}.mp4"
         ass_path = os.path.join(work, f"cap-{size_name}.ass")
         with open(ass_path, "w", encoding="utf-8") as fh:
-            fh.write(build_ass(scenes, sentences, total, size, template, mode, accent, highlight, font, handle))
+            fh.write(build_ass(scenes, sentences, total, size, template, mode, accent, highlight, font, handle,
+                               extra_events=extra, caption_y=cap_y))
         bg_in, bg_chain = background(args.background or meta.get("background"), size, total, accent)
         inputs = bg_in + ["-i", voice_wav] + (["-stream_loop", "-1", "-i", music] if music else [])
         graph = f"{bg_chain};[bg]ass=filename={os.path.basename(ass_path)}[v];{audio_chain(music)}"

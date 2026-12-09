@@ -1,7 +1,7 @@
 {
   "name": "creator-crew-video",
-  "description": "Creator Crew Video: any script in, finished video out. Natural voices in 9 languages, captions that pop word by word or appear as clean phrases, joke, tips, story, quote and explainer templates, Shorts, Reels, YouTube, square and portrait formats at once, plus auto-edit of your own recordings. Runs on your computer, no API keys.",
-  "version": "1.0.0",
+  "description": "Creator Crew Video: edit, caption and finish your videos on your own computer. Cut pauses and retakes from recordings, join clips from Higgsfield, Flow, Veo, Kling or a camera with a voice-over (an ElevenLabs file or a free natural voice), add word-by-word captions, make podcast clips, and export Shorts, Reels, YouTube, square and portrait at once. No API keys.",
+  "version": "1.1.0",
   "author": {
     "name": "Creator Crew",
     "url": "https://github.com/Dhawansumit"

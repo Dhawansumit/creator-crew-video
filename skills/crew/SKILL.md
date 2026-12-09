@@ -131,7 +131,8 @@ from what is actually there, matching by what each skill's name ends with:
 | pick what to post about | `-niche` |
 | plan the week | `-plan` or `-week` |
 | write something new | `-reel`, `-post`, `-script`, `-carousel`, `-everywhere` |
-| make the actual video file | `crew-video` (Creator Crew Video, a separate free install) |
+| prompts for AI video tools (Higgsfield, Flow, Veo, Kling) | the writing skills, using `data/shot-prompts.md` |
+| edit, caption, join clips, make every format | `crew-video` (Creator Crew Video, a separate free install) |
 | see what is working in their niche | `-trends` |
 | learn from their own numbers | `-review` or `-report` |
 | answer people | `-replies`, `-comment`, `-dm`, `-inbox` |
