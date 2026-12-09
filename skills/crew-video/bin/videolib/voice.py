@@ -213,7 +213,8 @@ def synth_system(sentences, workdir, lang="en", wpm=165):
         if eng == "say":
             aiff = out + ".aiff"
             subprocess.run(["say", "-r", str(int(wpm)), "-o", aiff, "-f", txt], check=True, capture_output=True)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", aiff, out], check=True, capture_output=True)
+            from .render import FFMPEG
+            subprocess.run([FFMPEG or "ffmpeg", "-y", "-loglevel", "error", "-i", aiff, out], check=True, capture_output=True)
             os.remove(aiff)
         elif eng == "sapi":
             rate = max(-10, min(10, int((wpm - 165) / 15)))

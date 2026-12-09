@@ -28,8 +28,11 @@ Crew profile from the `crew` skill next to it.
 python3 video.py doctor
 ```
 
-- **FFmpeg missing** (required): the doctor prints the install command for this
-  computer. Show it, offer to run it, and run it only after the user says yes.
+- **FFmpeg missing, or "cannot draw captions"** (required): the doctor prints the
+  install command for this computer (`brew install ffmpeg-full` on Mac, because
+  Homebrew's plain `ffmpeg` has no caption engine; `winget install --id Gyan.FFmpeg -e`
+  on Windows; `sudo apt install ffmpeg` on Linux). Show it, offer to run it, and
+  run it only after the user says yes. The tool finds `ffmpeg-full` by itself.
 - **Natural voice missing** (recommended): offer `python3 video.py setup`. It
   installs a free voice engine into its own folder (about 400 MB, once) and
   works offline afterwards. If the user declines, make captions-only videos.

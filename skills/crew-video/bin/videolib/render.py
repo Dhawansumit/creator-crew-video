@@ -52,13 +52,41 @@ TEMPLATES = {
 
 # ------------------------------------------------------------------ helpers
 
+def _has_ass(ffmpeg):
+    try:
+        out = subprocess.run([ffmpeg, "-hide_banner", "-filters"], capture_output=True, text=True, timeout=30).stdout
+        return re.search(r"\sass\s", out) is not None
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def _find_ffmpeg():
+    """Pick an FFmpeg that can draw captions (libass). Order: CREW_FFMPEG folder, Homebrew's
+    ffmpeg-full (keg-only, so not on PATH), then whatever `ffmpeg` is on PATH."""
+    folders = [os.environ.get("CREW_FFMPEG"), "/opt/homebrew/opt/ffmpeg-full/bin", "/usr/local/opt/ffmpeg-full/bin"]
+    candidates = []
+    for f in [x for x in folders if x]:
+        exe = os.path.join(f, "ffmpeg.exe" if platform.system() == "Windows" else "ffmpeg")
+        if os.path.exists(exe):
+            candidates.append((exe, os.path.join(os.path.dirname(exe), os.path.basename(exe).replace("ffmpeg", "ffprobe"))))
+    if shutil.which("ffmpeg"):
+        candidates.append((shutil.which("ffmpeg"), shutil.which("ffprobe") or "ffprobe"))
+    for ff, fp in candidates:
+        if _has_ass(ff):
+            return ff, fp
+    return candidates[0] if candidates else (None, None)
+
+
+FFMPEG, FFPROBE = _find_ffmpeg()
+
+
 def ffmpeg_ok():
-    return bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
+    return bool(FFMPEG and FFPROBE and (os.path.exists(FFPROBE) or shutil.which(FFPROBE)))
 
 
 def ffmpeg_major():
     try:
-        out = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True, timeout=30).stdout
+        out = subprocess.run([FFMPEG, "-version"], capture_output=True, text=True, timeout=30).stdout
         m = re.search(r"ffmpeg version n?(\d+)", out)
         return int(m.group(1)) if m else 7
     except (OSError, subprocess.SubprocessError):
@@ -67,7 +95,7 @@ def ffmpeg_major():
 
 def has_filter(name):
     try:
-        r = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True, timeout=30)
+        r = subprocess.run([FFMPEG, "-hide_banner", "-filters"], capture_output=True, text=True, timeout=30)
         return re.search(rf"\s{re.escape(name)}\s", r.stdout) is not None
     except (OSError, subprocess.SubprocessError):
         return False
@@ -81,7 +109,7 @@ def run(cmd, cwd=None, timeout=3600):
 
 
 def probe(path):
-    return json.loads(run(["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", path]).stdout)
+    return json.loads(run([FFPROBE, "-v", "error", "-print_format", "json", "-show_format", "-show_streams", path]).stdout)
 
 
 def default_font():
@@ -179,7 +207,7 @@ def latest_storyboard():
 
 def read_mono(path):
     tmp = path + ".n.wav"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(RATE), "-sample_fmt", "s16", tmp])
+    run([FFMPEG, "-y", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(RATE), "-sample_fmt", "s16", tmp])
     with wave.open(tmp, "rb") as w:
         data = array.array("h", w.readframes(w.getnframes()))
     os.remove(tmp)
@@ -442,7 +470,7 @@ def audio_chain(music):
 
 
 def loudness(path):
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128", "-f", "null", "-"],
+    r = subprocess.run([FFMPEG, "-hide_banner", "-nostats", "-i", path, "-af", "ebur128", "-f", "null", "-"],
                        capture_output=True, text=True, timeout=600)
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
     return float(m[-1]) if m else None
@@ -509,14 +537,14 @@ def cmd_make(args):
         bg_in, bg_chain = background(args.background or meta.get("background"), size, total, accent)
         inputs = bg_in + ["-i", voice_wav] + (["-stream_loop", "-1", "-i", music] if music else [])
         graph = f"{bg_chain};[bg]ass=filename={os.path.basename(ass_path)}[v];{audio_chain(music)}"
-        run(["ffmpeg", "-y", "-loglevel", "error"] + inputs + [
+        run([FFMPEG, "-y", "-loglevel", "error"] + inputs + [
             "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", target], cwd=work)
         emph = next((s for s in sentences if scenes[s[0]]["emph"]), None)
         t_thumb = (emph[2] + 0.6) if emph else total * 0.35
         thumb = f"{base}{suffix}-thumbnail.jpg"
-        run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{min(t_thumb, total - 0.2):.2f}", "-i", target,
+        run([FFMPEG, "-y", "-loglevel", "error", "-ss", f"{min(t_thumb, total - 0.2):.2f}", "-i", target,
              "-frames:v", "1", "-q:v", "2", thumb])
         info = probe(target)
         vs = next(s for s in info["streams"] if s["codec_type"] == "video")
@@ -613,7 +641,7 @@ def cmd_edit(args):
         with open(os.path.join(work, "graph.txt"), "w", encoding="utf-8") as fh:
             fh.write(graph)
         graph_args = ["-/filter_complex", "graph.txt"] if ffmpeg_major() >= 7 else ["-filter_complex_script", "graph.txt"]
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src] + graph_args + ["-map", "[v]", "-map", "[a]",
+    run([FFMPEG, "-y", "-loglevel", "error", "-i", src] + graph_args + ["-map", "[v]", "-map", "[a]",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
          "-movflags", "+faststart", out], cwd=work)
     shutil.rmtree(work, ignore_errors=True)
@@ -632,24 +660,29 @@ def cmd_edit(args):
 def cmd_doctor(args):
     sysname = platform.system()
     ok_ff = ffmpeg_ok()
-    rows = [("FFmpeg", ok_ff, "required: renders every video")]
+    caps = ok_ff and has_filter("ass")
+    rows = [("FFmpeg", ok_ff, f"required: renders every video ({FFMPEG})" if ok_ff else "required: renders every video")]
     if ok_ff:
-        rows += [("styled captions (libass)", has_filter("ass"), "required for captions"),
+        rows += [("styled captions (libass)", caps, "required for captions"),
                  ("animated gradients", has_filter("gradients"), "optional; falls back to a solid colour")]
     rows += [("natural voice (Kokoro)", voice.kokoro_ready(), "recommended; run `video.py setup` once"),
              ("built-in system voice", bool(voice.system_engine()), "optional; sounds robotic")]
     print(f"VIDEO DOCTOR  ({sysname})")
     for name, ok, why in rows:
         print(f"  [{'ok' if ok else '--':>2}] {name:<26} {why}")
-    if not ok_ff:
-        cmd = {"Darwin": "brew install ffmpeg", "Windows": "winget install --id Gyan.FFmpeg -e",
+    install = {"Darwin": "brew install ffmpeg-full", "Windows": "winget install --id Gyan.FFmpeg -e",
                "Linux": "sudo apt install ffmpeg"}.get(sysname, "see ffmpeg.org/download.html")
-        print(f"\n  Install FFmpeg: {cmd}")
+    if not ok_ff:
+        print(f"\n  Install FFmpeg: {install}")
+    elif not caps:
+        print(f"\n  This FFmpeg cannot draw captions (it was built without libass). Install a full build: {install}")
+        if sysname == "Darwin":
+            print("  (Homebrew's plain `ffmpeg` no longer includes captions; `ffmpeg-full` does, and this tool finds it.)")
     if not voice.kokoro_ready():
         print()
         for line in voice.install_help():
             print("  " + line)
-    return 0 if ok_ff else 2
+    return 0 if (ok_ff and caps) else 2
 
 
 def cmd_setup(args):
