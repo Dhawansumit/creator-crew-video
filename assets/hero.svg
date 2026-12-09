@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="Creator Crew for Video: Any script in. A finished video out.">
+<style>
+
+  svg { --bg:#ffffff; --panel:#f6f7fb; --ink:#171923; --muted:#5f6577; --line:#dfe2ea; --soft:#eef0f6; }
+  @media (prefers-color-scheme: dark) {
+    svg { --bg:#0d1117; --panel:#161b22; --ink:#e6edf3; --muted:#9aa3b2; --line:#30363d; --soft:#1c222b; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.orb{animation:float 9s ease-in-out infinite} .orb2{animation:float 11s ease-in-out infinite reverse}@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-14px)}}.blink{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+</style><defs>
+<linearGradient id="hg" x1="0" y1="0" x2="100%" y2="100%"><stop offset="0.00" stop-color="#7c3aed"/><stop offset="0.50" stop-color="#ec4899"/><stop offset="1.00" stop-color="#f59e0b"/></linearGradient>
+<linearGradient id="hgt" x1="0" y1="0" x2="100%" y2="0"><stop offset="0.00" stop-color="#7c3aed"/><stop offset="0.50" stop-color="#ec4899"/><stop offset="1.00" stop-color="#f59e0b"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<clipPath id="card"><rect x="0" y="0" width="1280" height="440" rx="26"/></clipPath>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter></defs>
+<g clip-path="url(#card)">
+<rect width="1280" height="440" fill="#0c0d14"/>
+<g filter="url(#blur)">
+<circle class="orb" cx="1000" cy="70" r="200" fill="#7c3aed" opacity=".55"/>
+<circle class="orb2" cx="1190" cy="380" r="190" fill="#f59e0b" opacity=".6"/>
+<circle class="orb" cx="720" cy="440" r="160" fill="#ec4899" opacity=".4"/>
+</g>
+<rect x="64" y="58" width="326" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".18"/>
+<rect x="80" y="68.16" width="18" height="13.68" rx="3.96" fill="none" stroke="url(#hgt)" stroke-width="1.6199999999999999"/><path d="M87.56,72.12 L92.24,75.0 L87.56,77.88 z" fill="url(#hgt)"/>
+<text x="108" y="81" font-size="13" font-weight="700" fill="#e8e9f2" letter-spacing="1.6">CLAUDE SKILLS  ·  FREE  ·  ANY LANGUAGE</text>
+<text x="62" y="170" font-size="76" font-weight="850" fill="#ffffff" letter-spacing="-2">Creator Crew</text>
+<text x="66" y="222" font-size="40" font-weight="750" fill="url(#hgt)">Video</text>
+<text x="66" y="270" font-size="21" fill="#d9dbe6">Any script in. A finished video out.</text>
+<text x="66" y="302" font-size="16" fill="#a7abbd">Natural voice, captions that pop as you speak, every format at</text>
+<text x="66" y="326" font-size="16" fill="#a7abbd">once. Runs on your computer.</text>
+<text x="66" y="388" font-size="34" font-weight="800" fill="#ffffff">54</text>
+<text x="66" y="410" font-size="13" fill="#a7abbd">natural voices</text>
+<text x="216" y="388" font-size="34" font-weight="800" fill="#ffffff">4</text>
+<text x="216" y="410" font-size="13" fill="#a7abbd">formats</text>
+<text x="366" y="388" font-size="34" font-weight="800" fill="#ffffff">0</text>
+<text x="366" y="410" font-size="13" fill="#a7abbd">API keys</text>
+<rect x="1004" y="36" width="210" height="370" rx="26" fill="#15161f" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
+<rect x="1016" y="56" width="186" height="336" rx="18" fill="url(#hg)"/><rect x="1016" y="56" width="186" height="336" rx="18" fill="#0c0d14" opacity=".55"/>
+<text x="1109" y="214" font-size="22" font-weight="850" text-anchor="middle" xml:space="preserve"><tspan fill="#ffffff">They <animate attributeName="fill" dur="9s" repeatCount="indefinite" values="#ffffff;#ffffff;#ffd43b;#ffffff;#ffffff" keyTimes="0;0.067;0.078;0.133;1"/></tspan><tspan fill="#ffffff">seem <animate attributeName="fill" dur="9s" repeatCount="indefinite" values="#ffffff;#ffffff;#ffd43b;#ffffff;#ffffff" keyTimes="0;0.133;0.144;0.200;1"/></tspan><tspan fill="#ffffff">like <animate attributeName="fill" dur="9s" repeatCount="indefinite" values="#ffffff;#ffffff;#ffd43b;#ffffff;#ffffff" keyTimes="0;0.200;0.211;0.267;1"/></tspan></text>
+<text x="1109" y="246" font-size="22" font-weight="850" text-anchor="middle" xml:space="preserve"><tspan fill="#ffffff">nice <animate attributeName="fill" dur="9s" repeatCount="indefinite" values="#ffffff;#ffffff;#ffd43b;#ffffff;#ffffff" keyTimes="0;0.267;0.278;0.333;1"/></tspan><tspan fill="#ffffff">people. <animate attributeName="fill" dur="9s" repeatCount="indefinite" values="#ffffff;#ffffff;#ffd43b;#ffffff;#ffffff" keyTimes="0;0.333;0.344;0.400;1"/></tspan></text>
+<rect x="1016" y="384" width="186" height="8" fill="#ec4899"><animate attributeName="width" dur="9s" repeatCount="indefinite" values="0;186"/></rect>
+<rect x="770" y="70" width="200" height="200" rx="16" fill="url(#hg)" opacity=".85"/>
+<text x="870" y="166" font-size="17" font-weight="850" fill="#fff" text-anchor="middle">So I had to talk</text><text x="870" y="190" font-size="17" font-weight="850" fill="#fff" text-anchor="middle">to my <tspan fill="#ffd43b">family.</tspan></text>
+<text x="770" y="60" font-size="12" font-weight="700" fill="#c9cbd8" letter-spacing="1.4">SQUARE</text>
+<text x="1004" y="428" font-size="12" font-weight="700" fill="#c9cbd8" letter-spacing="1.4">SHORT / REEL</text>
+<rect x="736" y="310" width="234" height="118" rx="12" fill="url(#hg)" opacity=".7"/>
+<text x="853" y="374" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">My Wi-Fi went down</text>
+<text x="736" y="300" font-size="12" font-weight="700" fill="#c9cbd8" letter-spacing="1.4">WIDE</text>
+</g></svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="Creator Crew Video at work">
+<style>
+
+  svg { --bg:#ffffff; --panel:#f6f7fb; --ink:#171923; --muted:#5f6577; --line:#dfe2ea; --soft:#eef0f6; }
+  @media (prefers-color-scheme: dark) {
+    svg { --bg:#0d1117; --panel:#161b22; --ink:#e6edf3; --muted:#9aa3b2; --line:#30363d; --soft:#1c222b; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.caret{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}</style>
+<defs>
+<linearGradient id="dg" x1="0" y1="0" x2="100%" y2="100%"><stop offset="0.00" stop-color="#7c3aed"/><stop offset="0.50" stop-color="#ec4899"/><stop offset="1.00" stop-color="#f59e0b"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="1278" height="438" rx="18" fill="#0d1017" stroke="#2a2f3a"/>
+<rect x="1" y="1" width="1278" height="44" rx="18" fill="#161a23"/><rect x="1" y="30" width="1278" height="15" fill="#161a23"/>
+<circle cx="28" cy="23" r="7" fill="#ff5f57"/><circle cx="50" cy="23" r="7" fill="#febc2e"/><circle cx="72" cy="23" r="7" fill="#28c840"/>
+<text x="640.0" y="28" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#8b93a1" text-anchor="middle">Claude  —  Creator Crew Video</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" style="white-space:pre" xml:space="preserve">
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.0286;0.0571;0.97;1"/><text x="36" y="90" fill="url(#dg)" font-weight="800">you</text><text x="86" y="90" fill="#fff">make the video</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.1000;0.1286;0.97;1"/><text x="36" y="130" fill="#7d8597">crew</text><text x="86" y="130" fill="#9aa3b2">found your approved script: joke, 3 scenes</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.1714;0.2000;0.97;1"/><text x="86" y="170" fill="#ffffff" font-weight="700">VOICE  af_heart at 0.88 (your pick)   CAPTIONS  word pop</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.2429;0.2714;0.97;1"/><text x="86" y="210" fill="#22c55e" font-weight="800">[ ok ]</text><text x="160" y="210" fill="#d7dbe4">short    1080x1920   8.5s   -13.8 LUFS   joke-short.mp4</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.3143;0.3429;0.97;1"/><text x="86" y="250" fill="#22c55e" font-weight="800">[ ok ]</text><text x="160" y="250" fill="#d7dbe4">square   1080x1080   8.5s   -13.8 LUFS   joke-square.mp4</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.3857;0.4143;0.97;1"/><text x="86" y="290" fill="#9aa3b2">thumbnail + captions file written, loudness checked</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.4786;0.5071;0.97;1"/><rect x="80" y="316" width="462.40000000000003" height="38" rx="10" fill="url(#dg)"/><text x="96" y="341" fill="#ffffff" font-weight="800">VIDEO READY. Upload this, or change something?</text><rect class="caret" x="552.4000000000001" y="322" width="9" height="20" fill="#ffffff"/></g>
+</g></svg>

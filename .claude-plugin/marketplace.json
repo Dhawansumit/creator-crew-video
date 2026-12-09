@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "creator-crew-video",
+  "description": "Creator Crew Video",
+  "owner": {
+    "name": "Creator Crew",
+    "url": "https://github.com/Dhawansumit"
+  },
+  "plugins": [
+    {
+      "name": "creator-crew-video",
+      "description": "Creator Crew Video: any script in, finished video out. Natural voices in 9 languages, captions that pop word by word or appear as clean phrases, joke, tips, story, quote and explainer templates, Shorts, Reels, YouTube, square and portrait formats at once, plus auto-edit of your own recordings. Runs on your computer, no API keys.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/Dhawansumit/creator-crew-video"
+    }
+  ]
+}

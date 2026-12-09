@@ -1,0 +1,656 @@
+{
+ "language": "en",
+ "about": "Creator Crew filler lexicon for English. 'swap' entries are replaced automatically by `crew.py polish`. 'flag' entries are reported, never auto-rewritten, because fixing them needs judgement. Add your own lines freely: the file is yours.",
+ "swap": [
+  {
+   "find": "in today's fast-paced world",
+   "to": "",
+   "kind": "throat-clearing"
+  },
+  {
+   "find": "in today's digital age",
+   "to": "",
+   "kind": "throat-clearing"
+  },
+  {
+   "find": "in the ever-evolving landscape of",
+   "to": "in",
+   "kind": "throat-clearing"
+  },
+  {
+   "find": "in an ever-changing world",
+   "to": "",
+   "kind": "throat-clearing"
+  },
+  {
+   "find": "it's important to note that",
+   "to": "",
+   "kind": "throat-clearing"
+  },
+  {
+   "find": "it is important to note that",
+   "to": "",
+   "kind": "throat-clearing"
+  },
+  {
+   "find": "it's worth noting that",
+   "to": "",
+   "kind": "throat-clearing"
+  },
+  {
+   "find": "it is worth noting that",
+   "to": "",
+   "kind": "throat-clearing"
+  },
+  {
+   "find": "needless to say",
+   "to": "",
+   "kind": "throat-clearing"
+  },
+  {
+   "find": "at the end of the day",
+   "to": "in the end",
+   "kind": "cliche"
+  },
+  {
+   "find": "when it comes to",
+   "to": "for",
+   "kind": "padding"
+  },
+  {
+   "find": "in order to",
+   "to": "to",
+   "kind": "padding"
+  },
+  {
+   "find": "due to the fact that",
+   "to": "because",
+   "kind": "padding"
+  },
+  {
+   "find": "for the purpose of",
+   "to": "for",
+   "kind": "padding"
+  },
+  {
+   "find": "a wide range of",
+   "to": "many",
+   "kind": "padding"
+  },
+  {
+   "find": "a plethora of",
+   "to": "lots of",
+   "kind": "padding"
+  },
+  {
+   "find": "a myriad of",
+   "to": "many",
+   "kind": "padding"
+  },
+  {
+   "find": "a testament to",
+   "to": "proof of",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "stands as a testament to",
+   "to": "shows",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "serves as a reminder that",
+   "to": "reminds us that",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "plays a crucial role in",
+   "to": "matters for",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "plays a pivotal role in",
+   "to": "matters for",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "navigate the complexities of",
+   "to": "deal with",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "navigating the complexities of",
+   "to": "dealing with",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "unlock the power of",
+   "to": "use",
+   "kind": "hype"
+  },
+  {
+   "find": "unlock the potential of",
+   "to": "get more from",
+   "kind": "hype"
+  },
+  {
+   "find": "unleash the power of",
+   "to": "use",
+   "kind": "hype"
+  },
+  {
+   "find": "take it to the next level",
+   "to": "make it better",
+   "kind": "hype"
+  },
+  {
+   "find": "to the next level",
+   "to": "further",
+   "kind": "hype"
+  },
+  {
+   "find": "game-changer",
+   "to": "big shift",
+   "kind": "hype"
+  },
+  {
+   "find": "game changer",
+   "to": "big shift",
+   "kind": "hype"
+  },
+  {
+   "find": "revolutionize",
+   "to": "change",
+   "kind": "hype"
+  },
+  {
+   "find": "revolutionise",
+   "to": "change",
+   "kind": "hype"
+  },
+  {
+   "find": "supercharge",
+   "to": "speed up",
+   "kind": "hype"
+  },
+  {
+   "find": "skyrocket",
+   "to": "grow fast",
+   "kind": "hype"
+  },
+  {
+   "find": "cutting-edge",
+   "to": "new",
+   "kind": "hype"
+  },
+  {
+   "find": "state-of-the-art",
+   "to": "modern",
+   "kind": "hype"
+  },
+  {
+   "find": "groundbreaking",
+   "to": "new",
+   "kind": "hype"
+  },
+  {
+   "find": "unparalleled",
+   "to": "rare",
+   "kind": "hype"
+  },
+  {
+   "find": "transformative",
+   "to": "big",
+   "kind": "hype"
+  },
+  {
+   "find": "deep dive",
+   "to": "close look",
+   "kind": "jargon"
+  },
+  {
+   "find": "dive deep into",
+   "to": "look closely at",
+   "kind": "jargon"
+  },
+  {
+   "find": "let's dive into",
+   "to": "here's",
+   "kind": "jargon"
+  },
+  {
+   "find": "let's dive in",
+   "to": "here goes",
+   "kind": "jargon"
+  },
+  {
+   "find": "delve into",
+   "to": "look at",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "delves into",
+   "to": "looks at",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "delving into",
+   "to": "looking at",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "delve",
+   "to": "dig",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "leverage",
+   "to": "use",
+   "kind": "jargon"
+  },
+  {
+   "find": "leveraging",
+   "to": "using",
+   "kind": "jargon"
+  },
+  {
+   "find": "utilize",
+   "to": "use",
+   "kind": "jargon"
+  },
+  {
+   "find": "utilise",
+   "to": "use",
+   "kind": "jargon"
+  },
+  {
+   "find": "utilizing",
+   "to": "using",
+   "kind": "jargon"
+  },
+  {
+   "find": "synergy",
+   "to": "teamwork",
+   "kind": "jargon"
+  },
+  {
+   "find": "paradigm shift",
+   "to": "big change",
+   "kind": "jargon"
+  },
+  {
+   "find": "actionable insights",
+   "to": "useful lessons",
+   "kind": "jargon"
+  },
+  {
+   "find": "actionable",
+   "to": "practical",
+   "kind": "jargon"
+  },
+  {
+   "find": "robust",
+   "to": "solid",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "seamless",
+   "to": "smooth",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "seamlessly",
+   "to": "smoothly",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "holistic",
+   "to": "whole",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "multifaceted",
+   "to": "complex",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "meticulous",
+   "to": "careful",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "meticulously",
+   "to": "carefully",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "tapestry",
+   "to": "mix",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "realm",
+   "to": "world",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "embark on",
+   "to": "start",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "embarking on",
+   "to": "starting",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "bolster",
+   "to": "strengthen",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "underscore",
+   "to": "show",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "underscores",
+   "to": "shows",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "showcase",
+   "to": "show",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "showcasing",
+   "to": "showing",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "elevate",
+   "to": "improve",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "elevating",
+   "to": "improving",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "empower",
+   "to": "help",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "empowering",
+   "to": "helping",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "streamline",
+   "to": "simplify",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "harness",
+   "to": "use",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "harnessing",
+   "to": "using",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "pivotal",
+   "to": "key",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "crucial",
+   "to": "important",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "paramount",
+   "to": "most important",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "vibrant",
+   "to": "lively",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "bustling",
+   "to": "busy",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "intricate",
+   "to": "detailed",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "nuanced",
+   "to": "subtle",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "invaluable",
+   "to": "very useful",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "noteworthy",
+   "to": "worth knowing",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "commendable",
+   "to": "good",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "ever-evolving",
+   "to": "changing",
+   "kind": "ai-favourite"
+  },
+  {
+   "find": "furthermore",
+   "to": "also",
+   "kind": "stiff-link"
+  },
+  {
+   "find": "moreover",
+   "to": "also",
+   "kind": "stiff-link"
+  },
+  {
+   "find": "additionally",
+   "to": "also",
+   "kind": "stiff-link"
+  },
+  {
+   "find": "consequently",
+   "to": "so",
+   "kind": "stiff-link"
+  },
+  {
+   "find": "nevertheless",
+   "to": "still",
+   "kind": "stiff-link"
+  },
+  {
+   "find": "notwithstanding",
+   "to": "despite",
+   "kind": "stiff-link"
+  },
+  {
+   "find": "thus",
+   "to": "so",
+   "kind": "stiff-link"
+  },
+  {
+   "find": "hence",
+   "to": "so",
+   "kind": "stiff-link"
+  },
+  {
+   "find": "in conclusion",
+   "to": "",
+   "kind": "stiff-link"
+  },
+  {
+   "find": "in summary",
+   "to": "",
+   "kind": "stiff-link"
+  },
+  {
+   "find": "to sum up",
+   "to": "",
+   "kind": "stiff-link"
+  },
+  {
+   "find": "let that sink in",
+   "to": "",
+   "kind": "social-cliche"
+  },
+  {
+   "find": "read that again",
+   "to": "",
+   "kind": "social-cliche"
+  },
+  {
+   "find": "this is your sign to",
+   "to": "go and",
+   "kind": "social-cliche"
+  },
+  {
+   "find": "drop a comment below",
+   "to": "comment",
+   "kind": "social-cliche"
+  },
+  {
+   "find": "smash that like button",
+   "to": "like it if it helped",
+   "kind": "social-cliche"
+  },
+  {
+   "find": "don't forget to like and subscribe",
+   "to": "",
+   "kind": "social-cliche"
+  },
+  {
+   "find": "without further ado",
+   "to": "",
+   "kind": "social-cliche"
+  },
+  {
+   "find": "i'm thrilled to announce",
+   "to": "I'm announcing",
+   "kind": "social-cliche"
+  },
+  {
+   "find": "i'm excited to share",
+   "to": "I'm sharing",
+   "kind": "social-cliche"
+  },
+  {
+   "find": "i am humbled to",
+   "to": "I get to",
+   "kind": "social-cliche"
+  },
+  {
+   "find": "hey guys",
+   "to": "",
+   "kind": "intro"
+  },
+  {
+   "find": "welcome back to my channel",
+   "to": "",
+   "kind": "intro"
+  },
+  {
+   "find": "in this video",
+   "to": "here",
+   "kind": "intro"
+  },
+  {
+   "find": "in this post",
+   "to": "here",
+   "kind": "intro"
+  }
+ ],
+ "flag": [
+  {
+   "pattern": "\\bnot (?:just|only|merely) [^.,;!?]{1,40}[,;]? (?:but|it'?s|it is)\\b",
+   "name": "not-X-but-Y frame",
+   "fix": "Say the Y. The contrast is a stock move."
+  },
+  {
+   "pattern": "\\b(\\w+), (\\w+),? and (\\w+)\\b[^.]*\\.",
+   "name": "list of three",
+   "fix": "Check whether all three earn their place. Two is often stronger.",
+   "min": 3
+  },
+  {
+   "pattern": "^(?:here'?s|here is) (?:the thing|why|what|how)\\b",
+   "name": "here's-the-thing opener",
+   "fix": "Cut the announcement and start with the thing."
+  },
+  {
+   "pattern": "\\b(?:imagine|picture) (?:this|a world)\\b",
+   "name": "imagine-a-world",
+   "fix": "Show the real case instead of a hypothetical."
+  },
+  {
+   "pattern": "^(?:the result\\??|the best part\\??|the kicker\\??|the twist\\??)$",
+   "name": "one-line reveal",
+   "fix": "Fine once. Twice is a template."
+  },
+  {
+   "pattern": "\\b(?:truly|really|very|incredibly|extremely|absolutely) (?:\\w+)\\b",
+   "name": "intensifier",
+   "fix": "Swap the intensifier for a number or a detail.",
+   "min": 3
+  },
+  {
+   "pattern": "\\?\\s*\\n+\\s*(?:the answer|spoiler|simple)\\b",
+   "name": "question-then-answer",
+   "fix": "Rhetorical Q followed by the answer is a classic AI rhythm."
+  },
+  {
+   "pattern": "(?:#\\w+\\s*){6,}",
+   "name": "hashtag wall",
+   "fix": "Keep 3 to 5 specific tags at most."
+  },
+  {
+   "pattern": "^\\s*(?:[\\u2705\\u2714\\u27a1\\u2b50\\u26a1\\U0001F449\\U0001F680\\U0001F525\\U0001F4A1\\U0001F3AF]\\s*).+$",
+   "name": "emoji bullets",
+   "fix": "Emoji at the start of every line reads as generated.",
+   "min": 3
+  },
+  {
+   "pattern": "\\b(?:whether you'?re|whether you are) [^.]{1,40} or [^.]{1,40}\\b",
+   "name": "whether-you're-X-or-Y",
+   "fix": "Pick the one reader you actually mean."
+  },
+  {
+   "pattern": "\\bin (?:a|this) (?:world|era|age) (?:where|of)\\b",
+   "name": "in-a-world-where",
+   "fix": "Cut it. Start with the specific."
+  },
+  {
+   "pattern": "\\b(?:it'?s not about|this isn'?t about) [^.]{1,40}\\. it'?s about\\b",
+   "name": "it's-not-about",
+   "fix": "Same as not-X-but-Y. State the point directly."
+  },
+  {
+   "pattern": "(?:^|\\n)\\s*(?:thoughts|agree)\\?\\s*$",
+   "name": "lazy closing question",
+   "fix": "Ask a specific question people can actually answer."
+  }
+ ]
+}

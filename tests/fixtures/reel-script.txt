@@ -1,0 +1,10 @@
+Editing one video took me 6 hours. Now it's 40 minutes.
+[screen] 6 HRS -> 40 MIN
+Here's the whole workflow.
+First I record everything in one take and never stop the camera when I mess up.
+Then a transcript tool marks every pause and every restart for me.
+I delete those in one pass instead of scrubbing the timeline.
+[screen] ONE PASS, NOT FIFTY
+Captions get generated from the same transcript.
+That used to be a whole extra hour by itself.
+So six hours became forty minutes, and the videos actually got better.

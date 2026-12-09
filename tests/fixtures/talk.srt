@@ -1,0 +1,287 @@
+1
+00:00:00,000 --> 00:00:02,962
+Most people think editing is about the software.
+
+2
+00:00:03,162 --> 00:00:04,274
+It is not.
+
+3
+00:00:04,424 --> 00:00:07,387
+Editing is about deciding what to leave out.
+
+4
+00:00:07,687 --> 00:00:11,020
+I used to spend six hours on every video.
+
+5
+00:00:11,120 --> 00:00:11,920
+Um.
+
+6
+00:00:12,020 --> 00:00:16,094
+Now it takes me forty minutes and here is exactly why.
+
+7
+00:00:16,194 --> 00:00:19,157
+Most people think editing is about the software.
+
+8
+00:00:19,357 --> 00:00:20,468
+It is not.
+
+9
+00:00:20,568 --> 00:00:23,531
+Editing is about deciding what to leave out.
+
+10
+00:00:23,681 --> 00:00:27,014
+I used to spend six hours on every video.
+
+11
+00:00:27,114 --> 00:00:27,914
+Um.
+
+12
+00:00:28,014 --> 00:00:32,088
+Now it takes me forty minutes and here is exactly why.
+
+13
+00:00:32,388 --> 00:00:35,351
+Most people think editing is about the software.
+
+14
+00:00:35,651 --> 00:00:36,762
+It is not.
+
+15
+00:00:36,862 --> 00:00:39,825
+Editing is about deciding what to leave out.
+
+16
+00:00:39,975 --> 00:00:43,309
+I used to spend six hours on every video.
+
+17
+00:00:43,409 --> 00:00:44,209
+Um.
+
+18
+00:00:44,509 --> 00:00:48,583
+Now it takes me forty minutes and here is exactly why.
+
+19
+00:00:51,183 --> 00:00:54,146
+Step one is recording in a single take.
+
+20
+00:00:54,246 --> 00:00:57,949
+Step one is recording in a single take without stopping.
+
+21
+00:00:58,099 --> 00:01:03,655
+When I make a mistake I pause for two seconds and say the line again.
+
+22
+00:01:03,755 --> 00:01:07,459
+That pause is a marker the transcript tool can find.
+
+23
+00:01:07,759 --> 00:01:08,559
+So yeah.
+
+24
+00:01:08,659 --> 00:01:11,992
+It turns the timeline into a list of cuts.
+
+25
+00:01:12,142 --> 00:01:15,105
+Step one is recording in a single take.
+
+26
+00:01:15,205 --> 00:01:18,909
+Step one is recording in a single take without stopping.
+
+27
+00:01:19,059 --> 00:01:24,614
+When I make a mistake I pause for two seconds and say the line again.
+
+28
+00:01:24,814 --> 00:01:28,518
+That pause is a marker the transcript tool can find.
+
+29
+00:01:28,818 --> 00:01:29,618
+So yeah.
+
+30
+00:01:29,768 --> 00:01:33,101
+It turns the timeline into a list of cuts.
+
+31
+00:01:33,201 --> 00:01:36,164
+Step one is recording in a single take.
+
+32
+00:01:36,364 --> 00:01:40,068
+Step one is recording in a single take without stopping.
+
+33
+00:01:40,218 --> 00:01:45,774
+When I make a mistake I pause for two seconds and say the line again.
+
+34
+00:01:45,874 --> 00:01:49,577
+That pause is a marker the transcript tool can find.
+
+35
+00:01:49,727 --> 00:01:50,527
+So yeah.
+
+36
+00:01:50,727 --> 00:01:54,061
+It turns the timeline into a list of cuts.
+
+37
+00:01:56,661 --> 00:01:58,512
+Step two is the transcript.
+
+38
+00:01:58,612 --> 00:02:02,316
+I export it as an SRT file from my editor.
+
+39
+00:02:02,416 --> 00:02:05,749
+Every pause longer than a second becomes a cut.
+
+40
+00:02:05,899 --> 00:02:08,122
+Every filler word becomes a cut.
+
+41
+00:02:08,422 --> 00:02:09,222
+Basically.
+
+42
+00:02:09,522 --> 00:02:13,596
+That alone removes about eight minutes from a twenty minute recording.
+
+43
+00:02:13,796 --> 00:02:15,648
+Step two is the transcript.
+
+44
+00:02:15,948 --> 00:02:19,651
+I export it as an SRT file from my editor.
+
+45
+00:02:19,951 --> 00:02:23,285
+Every pause longer than a second becomes a cut.
+
+46
+00:02:23,485 --> 00:02:25,707
+Every filler word becomes a cut.
+
+47
+00:02:25,907 --> 00:02:26,707
+Basically.
+
+48
+00:02:26,857 --> 00:02:30,931
+That alone removes about eight minutes from a twenty minute recording.
+
+49
+00:02:31,081 --> 00:02:32,933
+Step two is the transcript.
+
+50
+00:02:33,083 --> 00:02:36,787
+I export it as an SRT file from my editor.
+
+51
+00:02:36,887 --> 00:02:40,220
+Every pause longer than a second becomes a cut.
+
+52
+00:02:40,420 --> 00:02:42,642
+Every filler word becomes a cut.
+
+53
+00:02:42,942 --> 00:02:43,742
+Basically.
+
+54
+00:02:43,942 --> 00:02:48,016
+That alone removes about eight minutes from a twenty minute recording.
+
+55
+00:02:50,816 --> 00:02:52,298
+Step three is captions.
+
+56
+00:02:52,498 --> 00:02:56,572
+Captions come from the same transcript, so they cost nothing extra.
+
+57
+00:02:56,672 --> 00:03:00,746
+Eighty five percent of people watch Shorts with the sound off.
+
+58
+00:03:00,846 --> 00:03:03,438
+If your captions are late, they leave.
+
+59
+00:03:03,738 --> 00:03:07,442
+Here is the mistake that cost me two thousand subscribers.
+
+60
+00:03:07,592 --> 00:03:13,888
+I uploaded for a year without captions, and my retention was half of what it is now.
+
+61
+00:03:14,088 --> 00:03:15,570
+Step three is captions.
+
+62
+00:03:15,720 --> 00:03:19,794
+Captions come from the same transcript, so they cost nothing extra.
+
+63
+00:03:20,094 --> 00:03:24,168
+Eighty five percent of people watch Shorts with the sound off.
+
+64
+00:03:24,468 --> 00:03:27,061
+If your captions are late, they leave.
+
+65
+00:03:27,161 --> 00:03:30,864
+Here is the mistake that cost me two thousand subscribers.
+
+66
+00:03:30,964 --> 00:03:37,261
+I uploaded for a year without captions, and my retention was half of what it is now.
+
+67
+00:03:37,461 --> 00:03:38,942
+Step three is captions.
+
+68
+00:03:39,142 --> 00:03:43,216
+Captions come from the same transcript, so they cost nothing extra.
+
+69
+00:03:43,416 --> 00:03:47,490
+Eighty five percent of people watch Shorts with the sound off.
+
+70
+00:03:47,790 --> 00:03:50,383
+If your captions are late, they leave.
+
+71
+00:03:50,683 --> 00:03:54,387
+Here is the mistake that cost me two thousand subscribers.
+
+72
+00:03:54,487 --> 00:04:00,783
+I uploaded for a year without captions, and my retention was half of what it is now.

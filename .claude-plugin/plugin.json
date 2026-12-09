@@ -1,0 +1,23 @@
+{
+  "name": "creator-crew-video",
+  "description": "Creator Crew Video: any script in, finished video out. Natural voices in 9 languages, captions that pop word by word or appear as clean phrases, joke, tips, story, quote and explainer templates, Shorts, Reels, YouTube, square and portrait formats at once, plus auto-edit of your own recordings. Runs on your computer, no API keys.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Creator Crew",
+    "url": "https://github.com/Dhawansumit"
+  },
+  "homepage": "https://github.com/Dhawansumit/creator-crew-video",
+  "repository": "https://github.com/Dhawansumit/creator-crew-video",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "shorts",
+    "reels",
+    "captions",
+    "text-to-speech",
+    "faceless",
+    "claude",
+    "claude-skills",
+    "content-creator"
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "about": "Creator Crew hook library. Each formula has a template, an example, a short on-screen version, when to use it, the usual way it goes wrong, the platforms it suits, and a `match` pattern so crew.py can name the formula behind a hook it finds in the wild. Formulas are checked in the order listed (most specific first). Add your own: the file is yours.",
+  "principles": [
+    "The first line carries the whole post. Write it last, after you know what the post delivers.",
+    "Spoken hooks and on-screen hooks are different sentences. Screen text is shorter and blunter.",
+    "Concrete beats clever. A real number, a real name or a real place outperforms a pun.",
+    "Promise only what the post delivers. A broken promise costs more watch time than a dull hook.",
+    "If a competitor could post the same hook unchanged, it is not your hook yet."
+  ],
+  "formulas": [
+    {
+      "id": "price-tag",
+      "name": "Price Tag",
+      "template": "{One decision} cost me {exact amount}.",
+      "example": "Skipping a written scope cost me $6,400 on one project.",
+      "screen": "$6,400 LESSON",
+      "use_when": "You can name a real loss. Admitting a cost builds trust faster than claiming a win.",
+      "pitfall": "A vague cost ('it cost me a lot') sounds invented.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\bcost (?:me|us|them|him|her)\\b|\\b(?:lost|wasted|burned)\\b[^.!?]{0,25}[$\\u20ac\\u00a3\\u20b9]\\s?\\d"
+    },
+    {
+      "id": "clock-shrink",
+      "name": "Clock Shrink",
+      "template": "{Task} used to take {long time}. Now it takes {short time}.",
+      "example": "Editing one video took me 6 hours. Now it's 40 minutes.",
+      "screen": "6 HRS -> 40 MIN",
+      "use_when": "You cut the time of something your audience does every week.",
+      "pitfall": "Numbers so extreme nobody believes them.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\d+\\s*(?:hours?|hrs?|days?|weeks?)\\b[^!?]{0,40}\\b(?:now|to|down to|into)\\b[^.!?]{0,20}\\d+\\s*(?:minutes?|mins?|hours?|seconds?)|\\bfrom \\d+[^.!?]{0,20}\\bto \\d+"
+    },
+    {
+      "id": "proof-first",
+      "name": "Proof First",
+      "template": "This {small thing} {got a big result}.",
+      "example": "This two-line email booked 14 sales calls last month.",
+      "screen": "2 LINES. 14 CALLS.",
+      "use_when": "You have one artefact (email, slide, script) with a measurable result.",
+      "pitfall": "Showing the result but never the artefact. Show it.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\bthis (?:[\\w-]+ ){0,2}(?:made|got|brought|earned|booked|generated|saved|landed|sold|doubled|tripled)\\b"
+    },
+    {
+      "id": "quiet-truth",
+      "name": "Quiet Truth",
+      "template": "Nobody warns you that {uncomfortable fact about the goal}.",
+      "example": "Nobody warns you that your first 20 videos are practice, not content.",
+      "screen": "THE FIRST 20 ARE PRACTICE",
+      "use_when": "Reaching new people. It makes you the one who says what others skip.",
+      "pitfall": "A 'truth' everyone already repeats. If the comments just agree, it was not quiet.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\b(?:nobody|no one|no-one)\\b[^.!?]{0,12}\\b(?:tells?|warns?|talks? about|mentions?|explains?)\\b"
+    },
+    {
+      "id": "insider-leak",
+      "name": "Insider Leak",
+      "template": "What {gatekeepers} won't tell you about {topic}.",
+      "example": "What recruiters won't tell you about the gap on your CV.",
+      "screen": "RECRUITERS WON'T SAY THIS",
+      "use_when": "You have worked on the other side of a deal your audience is on.",
+      "pitfall": "Leaking something that is not actually hidden.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\b(?:won'?t|don'?t|never|wouldn'?t)\\s+(?:ever\\s+)?tell you\\b|\\bwhat [^.!?]{1,25} (?:hide|won'?t admit)\\b"
+    },
+    {
+      "id": "wrong-way",
+      "name": "Wrong Way",
+      "template": "You're {doing common task} wrong. Here's the fix.",
+      "example": "You're writing LinkedIn headlines wrong, and it's costing you profile views.",
+      "screen": "YOUR HEADLINE IS WRONG",
+      "use_when": "There is a common habit with a clear, better alternative.",
+      "pitfall": "Scolding without a fix. Always land the fix in the post.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\b(?:you'?re|you are|everyone'?s|most people are)\\s+(?:\\w+\\s+){0,4}wrong\\b|\\bthe wrong way\\b"
+    },
+    {
+      "id": "hard-stop",
+      "name": "Hard Stop",
+      "template": "Stop {habit}. {Do this} instead.",
+      "example": "Stop posting every day. Post three times and spend the saved hours replying.",
+      "screen": "STOP POSTING DAILY",
+      "use_when": "Saves and debate. An instruction lands harder than an observation.",
+      "pitfall": "Telling people to stop something they do not do.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "^\\s*(?:stop|quit|never|don'?t|do not)\\b"
+    },
+    {
+      "id": "biggest-mistake",
+      "name": "Biggest Mistake",
+      "template": "My {biggest / costliest} mistake as a {role}.",
+      "example": "My costliest mistake as a freelancer was saying yes to every first call.",
+      "screen": "MY COSTLIEST MISTAKE",
+      "use_when": "Story-led posts. Vulnerability with a lesson attached.",
+      "pitfall": "A humble-brag dressed up as a mistake.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\b(?:biggest|worst|dumbest|costliest|first)\\s+(?:\\w+\\s+)?(?:mistake|regret|lesson|failure)\\b|\\bi (?:messed|screwed) up\\b"
+    },
+    {
+      "id": "myth-bust",
+      "name": "Myth Bust",
+      "template": "{Popular belief} is a myth. Here's what actually works.",
+      "example": "'Post at 9am' is a myth. Your audience's timezone is the only clock that matters.",
+      "screen": "9AM IS A MYTH",
+      "use_when": "A widely repeated rule your own data contradicts.",
+      "pitfall": "Busting a myth with no evidence of your own.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\b(?:is a myth|is a lie|is overrated|is dead|doesn'?t work|is a scam|is killing your)\\b"
+    },
+    {
+      "id": "hot-take",
+      "name": "Hot Take",
+      "template": "Unpopular opinion: {position half your audience disagrees with}.",
+      "example": "Unpopular opinion: most small businesses don't need a website yet.",
+      "screen": "UNPOPULAR OPINION",
+      "use_when": "Comments and reach. Only for positions you will defend in the replies.",
+      "pitfall": "A take that is not actually unpopular.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\b(?:unpopular opinion|hot take|controversial take|i'?ll say it|i don'?t care what)\\b"
+    },
+    {
+      "id": "i-tested",
+      "name": "I Tested It",
+      "template": "I {did the thing} for {period}. Here's what happened.",
+      "example": "I replied to every comment within an hour for 30 days. Here's what changed.",
+      "screen": "30 DAYS OF FAST REPLIES",
+      "use_when": "You ran a real experiment, even a small one.",
+      "pitfall": "Hiding the result until the very end with nothing in between.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\bi (?:tried|tested|did|spent|used|quit|ran|posted|tracked)\\b[^.!?]{0,50}\\b(?:for|every day|daily|\\d+ (?:days?|weeks?|months?))\\b"
+    },
+    {
+      "id": "watch-me",
+      "name": "Watch Me",
+      "template": "Watch me {do something hard} in {short time}.",
+      "example": "Watch me turn one podcast clip into a week of posts in ten minutes.",
+      "screen": "1 CLIP -> 7 POSTS",
+      "use_when": "Screen recordings and demos. The process is the content.",
+      "pitfall": "Speeding through so fast nobody can follow.",
+      "platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "match": "\\b(?:watch me|let me show you|i'?ll show you|see how i)\\b"
+    },
+    {
+      "id": "steal-this",
+      "name": "Steal This",
+      "template": "Steal my {template / script / checklist} for {result}.",
+      "example": "Steal the exact DM script I use to book podcast guests.",
+      "screen": "STEAL MY DM SCRIPT",
+      "use_when": "Saves and shares. Give away something genuinely reusable.",
+      "pitfall": "The 'template' is generic advice.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\b(?:steal|copy|swipe|grab|take) (?:my|this|these|the exact|our)\\b"
+    },
+    {
+      "id": "versus",
+      "name": "Versus",
+      "template": "{Option A} vs {Option B}: which one {wins for outcome}.",
+      "example": "Carousels vs Reels for a 2,000-follower account: one got 4x the saves.",
+      "screen": "CAROUSEL vs REEL",
+      "use_when": "Your audience is choosing between two things right now.",
+      "pitfall": "Refusing to pick a winner.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\bvs\\.?\\b|\\bversus\\b|\\bor\\b[^.!?]{1,30}\\?\\s*$"
+    },
+    {
+      "id": "one-thing",
+      "name": "One Thing",
+      "template": "The one {habit / tool / change} that {result}.",
+      "example": "The one change that doubled my newsletter replies: a P.S. with a question.",
+      "screen": "THE ONE CHANGE",
+      "use_when": "A single, specific lever with a clear before and after.",
+      "pitfall": "The 'one thing' turns out to be five things.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\bthe (?:one|only|single|#1|number one) (?:thing|habit|tool|change|reason|question|mistake|rule)\\b"
+    },
+    {
+      "id": "until-you",
+      "name": "Before You",
+      "template": "Don't {take common action} until you {know this}.",
+      "example": "Don't hire a video editor until you've edited ten of your own.",
+      "screen": "DON'T HIRE YET",
+      "use_when": "Your audience is about to make a decision you have already made.",
+      "pitfall": "The warning is obvious.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "\\b(?:until|before) you\\b[^.!?]{0,40}\\b(?:see|watch|read|know|hear|try|check)\\b"
+    },
+    {
+      "id": "if-youre",
+      "name": "Call Out",
+      "template": "If you're a {specific audience}, {pointed statement}.",
+      "example": "If you're a coach charging under $100 an hour, your offer is the problem, not your content.",
+      "screen": "COACHES UNDER $100/HR",
+      "use_when": "Filtering for exactly the right viewer. Narrow beats broad.",
+      "pitfall": "An audience so broad it filters nobody.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "^\\s*if you(?:'?re| are| have| run| sell| post| want| work)\\b"
+    },
+    {
+      "id": "ranked-list",
+      "name": "Ranked List",
+      "template": "{N} {things} that {result}. Number {X} surprised me.",
+      "example": "5 free tools I use every day. The third one replaced a $49 subscription.",
+      "screen": "5 FREE TOOLS",
+      "use_when": "Carousels and listicles. Promise a count and keep it.",
+      "pitfall": "Padding the list to hit a round number.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "^\\s*\\d+\\s+(?:\\w+\\s+){0,3}(?:ways?|mistakes?|tools?|things?|lessons?|tips?|rules?|habits?|signs?|reasons?|steps?|apps?|books?|questions?)\\b"
+    },
+    {
+      "id": "how-i",
+      "name": "How I",
+      "template": "How I {got result} with {constraint}.",
+      "example": "How I got my first 1,000 subscribers with a phone and one desk lamp.",
+      "screen": "1,000 SUBS, 1 LAMP",
+      "use_when": "The constraint is the interesting part.",
+      "pitfall": "No constraint, so it is just a brag.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "^\\s*how (?:i|we)\\b[^.!?]{0,60}\\b(?:with|without|in|on|using|while)\\b"
+    },
+    {
+      "id": "story-cold-open",
+      "name": "Cold Open",
+      "template": "{Time marker}, {something happened}.",
+      "example": "Last Tuesday a client asked for a refund in the first ten minutes of the call.",
+      "screen": "THE REFUND CALL",
+      "use_when": "Stories. Start in the middle of the moment, not with the background.",
+      "pitfall": "Starting with context instead of the event.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "^\\s*(?:last (?:week|month|year|night|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|yesterday|this morning|in (?:19|20)\\d\\d|\\w+ (?:days?|weeks?|months?|years?) ago)\\b"
+    },
+    {
+      "id": "guess",
+      "name": "Guess",
+      "template": "Guess {how much / which one / what happened}.",
+      "example": "Guess how many of my 200 cold emails got a reply.",
+      "screen": "GUESS THE REPLY RATE",
+      "use_when": "Comments. Viewers love to answer before the reveal.",
+      "pitfall": "The answer is boring.",
+      "platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "match": "\\bguess (?:how|what|which|who|why)\\b"
+    },
+    {
+      "id": "big-number",
+      "name": "Big Number",
+      "template": "{Striking number}. {What it means}.",
+      "example": "73% of my sales came from 4 posts.",
+      "screen": "73% FROM 4 POSTS",
+      "use_when": "The number alone stops the scroll.",
+      "pitfall": "A number with no context or source.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "^\\s*[$\\u20ac\\u00a3\\u20b9]?\\d[\\d,.]*\\s*(?:%|k|m|x)?\\b"
+    },
+    {
+      "id": "pointed-question",
+      "name": "Pointed Question",
+      "template": "Why do {audience} still {questionable habit}?",
+      "example": "Why do agencies still send 20-page proposals nobody reads?",
+      "screen": "WHY 20 PAGES?",
+      "use_when": "You have a sharp answer ready in the next line.",
+      "pitfall": "A yes/no question the viewer answers with 'no' and scrolls.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "^\\s*(?:why|how come|what if|who else|when did)\\b[^?]*\\?"
+    },
+    {
+      "id": "flip-advice",
+      "name": "Flip",
+      "template": "Do less {expected thing}. {Unexpected result}.",
+      "example": "Post less. My reach went up when I cut to two posts a week.",
+      "screen": "POST LESS",
+      "use_when": "Your result came from doing the opposite of standard advice.",
+      "pitfall": "The flip only worked because of something you are not mentioning.",
+      "platforms": [
+        "instagram",
+        "linkedin",
+        "youtube"
+      ],
+      "match": "^\\s*(?:do|post|work|say|write|sell|try) less\\b|\\bthe opposite\\b"
+    }
+  ]
+}

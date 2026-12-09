@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 536" width="1280" height="536" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="The Creator Crew skills, grouped by job">
+<style>
+
+  svg { --bg:#ffffff; --panel:#f6f7fb; --ink:#171923; --muted:#5f6577; --line:#dfe2ea; --soft:#eef0f6; }
+  @media (prefers-color-scheme: dark) {
+    svg { --bg:#0d1117; --panel:#161b22; --ink:#e6edf3; --muted:#9aa3b2; --line:#30363d; --soft:#1c222b; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.card{fill:var(--panel);stroke:var(--line);stroke-width:1.2} .n{fill:var(--ink);font-size:15.5px;font-weight:750;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace} .d{fill:var(--muted);font-size:13.5px} .g{font-size:12px;font-weight:800;letter-spacing:1.8px}.shine{animation:shine 6s ease-in-out infinite}@keyframes shine{0%,100%{opacity:0}50%{opacity:.9}}
+</style><defs>
+<linearGradient id="cg" x1="0" y1="0" x2="100%" y2="100%"><stop offset="0.00" stop-color="#7c3aed"/><stop offset="0.50" stop-color="#ec4899"/><stop offset="1.00" stop-color="#f59e0b"/></linearGradient>
+</defs>
+<rect x="18.0" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
+<text class="g" x="18.0" y="62" fill="#ec4899">SCRIPT FROM</text>
+<text x="315.5" y="62" font-size="12" fill="var(--muted)" text-anchor="end">4</text>
+<rect class="card" x="18.0" y="80" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:0.0s" x="18.0" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="36.0" y="110">crew skills</text>
+<text class="d" x="36.0" y="132">approved script, picked up</text>
+<rect class="card" x="18.0" y="164" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:0.6s" x="18.0" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="36.0" y="194">pasted text</text>
+<text class="d" x="36.0" y="216">any script you have</text>
+<rect class="card" x="18.0" y="248" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:1.2s" x="18.0" y="248" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="36.0" y="278">a quick idea</text>
+<text class="d" x="36.0" y="300">joke, tip, story, quote</text>
+<rect class="card" x="18.0" y="332" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:1.8s" x="18.0" y="332" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="36.0" y="362">your recording</text>
+<text class="d" x="36.0" y="384">auto-edit it</text>
+<rect x="333.5" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
+<text class="g" x="333.5" y="62" fill="#ec4899">TEMPLATES</text>
+<text x="631.0" y="62" font-size="12" fill="var(--muted)" text-anchor="end">5</text>
+<rect class="card" x="333.5" y="80" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:1.3s" x="333.5" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="351.5" y="110">joke</text>
+<text class="d" x="351.5" y="132">punchline pops</text>
+<rect class="card" x="333.5" y="164" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:1.9s" x="333.5" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="351.5" y="194">tips</text>
+<text class="d" x="351.5" y="216">numbered cards</text>
+<rect class="card" x="333.5" y="248" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:2.5s" x="333.5" y="248" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="351.5" y="278">story</text>
+<text class="d" x="351.5" y="300">captions low</text>
+<rect class="card" x="333.5" y="332" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:3.1s" x="333.5" y="332" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="351.5" y="362">quote</text>
+<text class="d" x="351.5" y="384">calm fade</text>
+<rect class="card" x="333.5" y="416" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:3.7s" x="333.5" y="416" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="351.5" y="446">explainer</text>
+<text class="d" x="351.5" y="468">section titles</text>
+<rect x="649.0" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
+<text class="g" x="649.0" y="62" fill="#ec4899">FORMATS</text>
+<text x="946.5" y="62" font-size="12" fill="var(--muted)" text-anchor="end">4</text>
+<rect class="card" x="649.0" y="80" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:2.6s" x="649.0" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="667.0" y="110">short</text>
+<text class="d" x="667.0" y="132">1080x1920 Reels, Shorts</text>
+<rect class="card" x="649.0" y="164" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:3.2s" x="649.0" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="667.0" y="194">wide</text>
+<text class="d" x="667.0" y="216">1920x1080 YouTube</text>
+<rect class="card" x="649.0" y="248" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:3.8s" x="649.0" y="248" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="667.0" y="278">square</text>
+<text class="d" x="667.0" y="300">1080x1080 feed</text>
+<rect class="card" x="649.0" y="332" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:4.4s" x="649.0" y="332" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="667.0" y="362">portrait</text>
+<text class="d" x="667.0" y="384">1080x1350 feed</text>
+<rect x="964.5" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
+<text class="g" x="964.5" y="62" fill="#ec4899">VOICE + CAPTIONS</text>
+<rect class="card" x="964.5" y="80" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:3.9s" x="964.5" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="982.5" y="110">54 voices</text>
+<text class="d" x="982.5" y="132">9 languages, free</text>
+<rect class="card" x="964.5" y="164" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:4.5s" x="964.5" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="982.5" y="194">word pop</text>
+<text class="d" x="982.5" y="216">lights up as spoken</text>
+<rect class="card" x="964.5" y="248" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:5.1s" x="964.5" y="248" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="982.5" y="278">phrase</text>
+<text class="d" x="982.5" y="300">clean chunks</text>
+<rect class="card" x="964.5" y="332" width="297.5" height="70" rx="14"/>
+<rect class="shine" style="animation-delay:5.7s" x="964.5" y="332" width="4" height="70" rx="2" fill="url(#cg)"/>
+<text class="n" x="982.5" y="362">pronunciation</text>
+<text class="d" x="982.5" y="384">fix any word</text>
+</svg>
