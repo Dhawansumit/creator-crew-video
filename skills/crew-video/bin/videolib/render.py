@@ -56,6 +56,15 @@ def ffmpeg_ok():
     return bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
 
 
+def ffmpeg_major():
+    try:
+        out = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True, timeout=30).stdout
+        m = re.search(r"ffmpeg version n?(\d+)", out)
+        return int(m.group(1)) if m else 7
+    except (OSError, subprocess.SubprocessError):
+        return 7
+
+
 def has_filter(name):
     try:
         r = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True, timeout=30)
@@ -598,9 +607,13 @@ def cmd_edit(args):
     af = ("highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=200:"
           "makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.89:level=disabled,aresample=48000")
     graph = f"{joined};[vj]{vf}[v];[aj]{af}[a]"
-    with open(os.path.join(work, "graph.txt"), "w", encoding="utf-8") as fh:
-        fh.write(graph)  # long cut lists go through a file, never the command line
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex_script", "graph.txt", "-map", "[v]", "-map", "[a]",
+    if len(graph) < 7000:
+        graph_args = ["-filter_complex", graph]
+    else:  # very long cut lists go through a file; the option name changed in FFmpeg 7
+        with open(os.path.join(work, "graph.txt"), "w", encoding="utf-8") as fh:
+            fh.write(graph)
+        graph_args = ["-/filter_complex", "graph.txt"] if ffmpeg_major() >= 7 else ["-filter_complex_script", "graph.txt"]
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src] + graph_args + ["-map", "[v]", "-map", "[a]",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
          "-movflags", "+faststart", out], cwd=work)
     shutil.rmtree(work, ignore_errors=True)
