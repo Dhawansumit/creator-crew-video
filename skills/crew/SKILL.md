@@ -53,31 +53,56 @@ Nothing in this folder is uploaded anywhere.
 ## Job 1: setup (first run)
 
 Run `python3 bin/crew.py profile`. If it prints `NO PROFILE YET`, set one up
-before doing anything else. Keep it light: this is a conversation, not a form.
+before doing anything else. This is a quick chat, not a form: **one question
+per turn**, short, with tap-to-answer choices wherever the app offers them.
 
-**Ask in two short rounds, never more.**
+**First, see what is installed.** List the folders beside `crew/`. Skills
+starting `insta-` mean Instagram is installed, `linkedin-` LinkedIn, `youtube-`
+YouTube. Only talk about installed platforms. Never ask about, suggest or
+mention a platform whose pack is not installed (one line at the very end may
+say other packs exist, nothing more).
 
-Round 1, the basics, in one message:
-- What do you post about, and who is it for? (one sentence each)
-- Which platforms do you post on?
-- Which language do you post in? (any language works; mixing like Hinglish or
-  Spanglish is fine)
-- Where are you based, or which timezone are most of your viewers in?
-- Roughly how many hours a week can you give to content?
+**How to ask.** If you have a tool that shows the user multiple-choice
+buttons, use it for every question that has choices, with "Other" left for
+typing. If not, ask one short question per message, with the choices written
+inline. Never stack several questions in one message.
 
-Round 2, the voice:
-- "Paste 2 or 3 posts, captions or video transcripts that sound most like you.
-  No content yet? Tell me how you talk to a friend about your work."
+**The questions, in this order:**
+
+1. **What do you post about, and who is it for?** Free text, one sentence is
+   enough. Offer an example in the same breath ("for example: money tips for
+   people with their first job").
+2. **Platforms**: ask only if two or more packs are installed, as a
+   multi-select of the installed ones. With one pack installed, use it and do
+   not ask.
+3. **Language you post in**: choices English, Hinglish, Hindi, Other (any
+   language works; mixing is fine).
+4. **Timezone**: if a city or country is already known (from this chat or the
+   user's memory), propose its timezone and ask them to confirm with one tap:
+   "Asia/Kolkata (India), right?" with choices Yes, Different. Otherwise ask
+   which country most of their viewers are in. Never set one silently.
+5. **Hours a week for content**: choices About 2, About 5, 10 or more.
+6. **Your voice**: "Paste 2 or 3 posts, captions or video transcripts that
+   sound most like you. Nothing published yet? Tell me how you talk to a
+   friend about your work." Offer **Skip for now**; skipping is fine and the
+   profile works without it.
+
+**Using what you already know.** If the user's memory or this chat already
+answers a question, turn it into a confirm question instead of an open one
+("Your channel is about AI tools for builders, right?"). Never treat it as
+answered without that one tap.
 
 Then:
 1. `python3 bin/crew.py profile init`
-2. Fill `~/.claude/creator/profile.md` with what they said. Put their pasted
-   samples under **How I sound**. Infer **Words I use** and **Words I never
-   use** from the samples and show the user what you inferred.
+2. Fill `~/.claude/creator/profile.md` with their answers. Set `platforms` to
+   the installed platforms they chose (never leave the template's default of
+   all three). Put pasted samples under **How I sound**. Infer **Words I use**
+   and **Words I never use** from the samples and show what you inferred.
 3. Set `timezone` as an IANA name (for example `America/Chicago`,
-   `Europe/Berlin`, `Asia/Kolkata`) from their answer. Never assume one.
-4. Run `python3 bin/crew.py profile` and show the summary. Ask whether to fix
-   anything. Leave unknown fields empty rather than guessing.
+   `Europe/Berlin`, `Asia/Kolkata`) from the confirmed answer.
+4. Run `python3 bin/crew.py profile` and show the summary. Ask one last
+   question: **"Looks right?"** with choices Yes, Change something. Leave
+   unknown fields empty rather than guessing.
 
 **Never invent proof.** The **Proof I can use** section holds only numbers and
 stories the user gave you. Drafts leave `{{your number}}` where proof is
